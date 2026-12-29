@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="contributors">योगदानकर्ता</string>
+    <string name="license_chip_short">GPLv3</string>
+    <string name="discord_is_faster_notice">वैसे: बीटा अपडेट, बीटा सोर्स कोड, ड्रामा, बग रिपोर्ट, और ऐप आइकनों पर रात 3 बजे की बहसें — सब कुछ Discord सर्वर पर तेज़ी से होता है। GitHub Issues वो जगह है जहाँ बग्स सो जाते हैं।</string>
+    <string name="ok">ठीक है</string>
+</resources>

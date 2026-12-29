@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">Choisir les fichiers avec</string>
+    <string name="ye_pick_always">Toujours</string>
+    <string name="ye_pick_once">Une seule fois</string>
+    <string name="ye_pick_reset_title">Oublier l’application choisie ?</string>
+    <string name="ye_pick_reset_msg">À la prochaine pression sur +, on vous demandera quelle application utiliser.</string>
+    <string name="ye_pick_reset_done">C’est fait. On vous le demandera de nouveau.</string>
+    <string name="ye_pick_no_default">Aucune application mémorisée.</string>
+    <string name="ye_pkg_unpacking">Décompression…</string>
+    <string name="ye_pkg_unpacked">Décompressé : %1$s</string>
+    <string name="ye_share">Partager</string>
+    <string name="ye_share_title">Partager en tant que</string>
+    <string name="ye_share_original">Le fond d’écran original</string>
+    <string name="ye_share_youki">Paquet Youri (fond d’écran + tous ses réglages)</string>
+    <string name="ye_share_preparing">Préparation…</string>
+    <string name="ye_share_failed">Impossible de préparer le fichier à partager.</string>
+    <string name="ye_web_save_image">Enregistrer l’image / le fichier</string>
+    <string name="ye_web_save_link">Enregistrer le lien</string>
+    <string name="ye_web_open_link">Ouvrir le lien</string>
+    <string name="ye_fx_title">Effets, GIF et widgets</string>
+    <string name="ye_fx_hint">Placés au-dessus du fond d’écran. Le mouvement, la correction des couleurs et l’alignement ne les affectent pas.</string>
+    <string name="ye_fx_off">Les effets sont désactivés. Activez-les pour les utiliser.</string>
+    <string name="ye_fx_blur">Flou</string>
+    <string name="ye_fx_vignette">Vignettage</string>
+    <string name="ye_fx_photo">Photo / GIF</string>
+    <string name="ye_fx_widget">Widget</string>
+    <string name="ye_fx_blur_hint">Flou de verre dépoli du fond d’écran</string>
+    <string name="ye_fx_vignette_hint">Assombrit les bords de l’écran</string>
+    <string name="ye_fx_opacity">Opacité</string>
+    <string name="ye_fx_blur_strength">Intensité du flou</string>
+    <string name="ye_fx_intensity">Intensité</string>
+    <string name="ye_fx_width">Largeur</string>
+    <string name="ye_fx_height">Hauteur</string>
+    <string name="ye_fx_colour">Couleur</string>
+    <string name="ye_fx_size">Taille</string>
+    <string name="ye_fx_pick_widget">Choisir un widget</string>
+    <string name="ye_fx_search">Rechercher</string>
+    <string name="ye_fx_no_widgets">Aucun widget trouvé sur ce téléphone</string>
+    <string name="ye_fx_read_fail">Impossible de lire ce fichier</string>
+    <string name="ye_fx_delete">Supprimer</string>
+    <string name="ye_fx_motion">Mouvement de l’appareil</string>
+    <string name="ye_fx_motion_strength">Intensité du mouvement</string>
+    <string name="ye_fx_motion_sens">Sensibilité (secousse / inclinaison)</string>
+    <string name="ye_fx_layout_portrait">Disposition portrait : la position, la taille et l’opacité ne sont enregistrées que pour le portrait.</string>
+    <string name="ye_fx_layout_landscape">Disposition paysage : la position, la taille et l’opacité ne sont enregistrées que pour le paysage.</string>
+</resources>

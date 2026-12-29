@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="contributors">المساهمون</string>
+    <string name="license_chip_short">GPLv3</string>
+    <string name="discord_is_faster_notice">بالمناسبة، التحديثات التجريبية، الكود المصدري التجريبي، النميمة، بلاغات الأخطاء، ونقاشات الساعة 3 فجرًا حول أيقونات التطبيق كلها أسرع في سيرفر Discord — أما GitHub Issues فهو المكان اللي تغفى فيه الأخطاء.</string>
+    <string name="ok">موافق</string>
+    <string name="about_tagline_short">محرك خلفيات متحركة</string>
+    <string name="swipe_left_right_to_exit">اسحب يميناً أو يساراً للخروج</string>
+</resources>

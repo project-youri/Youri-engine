@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">Dosyaları şununla seç</string>
+    <string name="ye_pick_always">Her zaman</string>
+    <string name="ye_pick_once">Yalnızca bir kez</string>
+    <string name="ye_pick_reset_title">Seçilen uygulama unutulsun mu?</string>
+    <string name="ye_pick_reset_msg">Bir sonraki + dokunuşunda hangi uygulamanın kullanılacağı yeniden sorulacak.</string>
+    <string name="ye_pick_reset_done">Tamam. Yeniden sorulacak.</string>
+    <string name="ye_pick_no_default">Kayıtlı uygulama yok.</string>
+    <string name="ye_pkg_unpacking">Açılıyor…</string>
+    <string name="ye_pkg_unpacked">Açıldı: %1$s</string>
+    <string name="ye_share">Paylaş</string>
+    <string name="ye_share_title">Şu şekilde paylaş</string>
+    <string name="ye_share_original">Orijinal duvar kağıdı</string>
+    <string name="ye_share_youki">Youri paketi (duvar kağıdı + tüm ayarları)</string>
+    <string name="ye_share_preparing">Hazırlanıyor…</string>
+    <string name="ye_share_failed">Paylaşılacak dosya hazırlanamadı.</string>
+    <string name="ye_web_save_image">Resmi / dosyayı kaydet</string>
+    <string name="ye_web_save_link">Bağlantıyı kaydet</string>
+    <string name="ye_web_open_link">Bağlantıyı aç</string>
+    <string name="ye_fx_title">Efektler, GIF’ler ve widget’lar</string>
+    <string name="ye_fx_hint">Duvar kağıdının üzerine yerleştirilir. Hareket, renk ayarı ve hizalama bunları etkilemez.</string>
+    <string name="ye_fx_off">Efektler kapalı. Kullanmak için açın.</string>
+    <string name="ye_fx_blur">Bulanıklık</string>
+    <string name="ye_fx_vignette">Vinyet</string>
+    <string name="ye_fx_photo">Fotoğraf / GIF</string>
+    <string name="ye_fx_widget">Widget</string>
+    <string name="ye_fx_blur_hint">Duvar kağıdına buzlu cam bulanıklığı</string>
+    <string name="ye_fx_vignette_hint">Ekran kenarlarını karartır</string>
+    <string name="ye_fx_opacity">Opaklık</string>
+    <string name="ye_fx_blur_strength">Bulanıklık gücü</string>
+    <string name="ye_fx_intensity">Yoğunluk</string>
+    <string name="ye_fx_width">Genişlik</string>
+    <string name="ye_fx_height">Yükseklik</string>
+    <string name="ye_fx_colour">Renk</string>
+    <string name="ye_fx_size">Boyut</string>
+    <string name="ye_fx_pick_widget">Bir widget seç</string>
+    <string name="ye_fx_search">Ara</string>
+    <string name="ye_fx_no_widgets">Bu telefonda widget bulunamadı</string>
+    <string name="ye_fx_read_fail">Dosya okunamadı</string>
+    <string name="ye_fx_delete">Sil</string>
+    <string name="ye_fx_motion">Cihaz hareketi</string>
+    <string name="ye_fx_motion_strength">Hareket gücü</string>
+    <string name="ye_fx_motion_sens">Hassasiyet (sallama / eğme)</string>
+    <string name="ye_fx_layout_portrait">Dikey düzen: konum, boyut ve opaklık yalnızca dikey için kaydedilir.</string>
+    <string name="ye_fx_layout_landscape">Yatay düzen: konum, boyut ve opaklık yalnızca yatay için kaydedilir.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="something_wrong">Что-то пошло не так</string>
+    <string name="copy_log">Копировать</string>
+    <string name="open_github_issue">Открыть Issue</string>
+    <string name="open_again">Открыть приложение снова</string>
+    <string name="log_copied_toast">Ошибка скопирована в буфер обмена</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">选择文件的应用</string>
+    <string name="ye_pick_always">始终</string>
+    <string name="ye_pick_once">仅此一次</string>
+    <string name="ye_pick_reset_title">忘记已选择的应用？</string>
+    <string name="ye_pick_reset_msg">下次点击 + 时，会再次询问使用哪个应用。</string>
+    <string name="ye_pick_reset_done">完成。下次将再次询问。</string>
+    <string name="ye_pick_no_default">没有已记住的应用。</string>
+    <string name="ye_pkg_unpacking">正在解压…</string>
+    <string name="ye_pkg_unpacked">已解压：%1$s</string>
+    <string name="ye_share">分享</string>
+    <string name="ye_share_title">分享为</string>
+    <string name="ye_share_original">原始壁纸</string>
+    <string name="ye_share_youki">Youri 包（壁纸 + 全部设置）</string>
+    <string name="ye_share_preparing">正在准备…</string>
+    <string name="ye_share_failed">无法准备要分享的文件。</string>
+    <string name="ye_web_save_image">保存图片 / 文件</string>
+    <string name="ye_web_save_link">保存链接</string>
+    <string name="ye_web_open_link">打开链接</string>
+    <string name="ye_fx_title">特效、GIF 和小组件</string>
+    <string name="ye_fx_hint">放置在壁纸上方。动态效果、色彩调整和对齐都不会影响它们。</string>
+    <string name="ye_fx_off">特效已关闭。打开后即可使用。</string>
+    <string name="ye_fx_blur">模糊</string>
+    <string name="ye_fx_vignette">暗角</string>
+    <string name="ye_fx_photo">照片 / GIF</string>
+    <string name="ye_fx_widget">小组件</string>
+    <string name="ye_fx_blur_hint">壁纸的磨砂玻璃模糊效果</string>
+    <string name="ye_fx_vignette_hint">使屏幕边缘变暗</string>
+    <string name="ye_fx_opacity">不透明度</string>
+    <string name="ye_fx_blur_strength">模糊强度</string>
+    <string name="ye_fx_intensity">强度</string>
+    <string name="ye_fx_width">宽度</string>
+    <string name="ye_fx_height">高度</string>
+    <string name="ye_fx_colour">颜色</string>
+    <string name="ye_fx_size">大小</string>
+    <string name="ye_fx_pick_widget">选择小组件</string>
+    <string name="ye_fx_search">搜索</string>
+    <string name="ye_fx_no_widgets">此手机上未找到小组件</string>
+    <string name="ye_fx_read_fail">无法读取该文件</string>
+    <string name="ye_fx_delete">删除</string>
+    <string name="ye_fx_motion">设备动作</string>
+    <string name="ye_fx_motion_strength">动作强度</string>
+    <string name="ye_fx_motion_sens">灵敏度（摇动 / 倾斜）</string>
+    <string name="ye_fx_layout_portrait">竖屏布局：位置、大小和不透明度仅针对竖屏保存。</string>
+    <string name="ye_fx_layout_landscape">横屏布局：位置、大小和不透明度仅针对横屏保存。</string>
+</resources>

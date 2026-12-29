@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="contributors">貢獻者</string>
+    <string name="license_chip_short">GPLv3</string>
+    <string name="discord_is_faster_notice">順帶一提：測試版更新、測試版原始碼、閒聊八卦、bug 反映，還有凌晨三點關於應用程式圖示的哲學辯論——這些在 Discord 伺服器上都進展得更快。GitHub Issues 是 bug 打盹的地方。</string>
+    <string name="ok">確定</string>
+</resources>

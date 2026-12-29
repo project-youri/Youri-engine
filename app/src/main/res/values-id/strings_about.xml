@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="contributors">Kontributor</string>
+    <string name="license_chip_short">GPLv3</string>
+    <string name="discord_is_faster_notice">Ngomong-ngomong: update beta, source code beta, drama, laporan bug, dan debat filosofis jam 3 pagi soal ikon aplikasi — semuanya lebih cepat di server Discord. GitHub Issues itu tempat bug-bug tidur siang.</string>
+    <string name="ok">OK</string>
+</resources>

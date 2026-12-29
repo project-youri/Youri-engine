@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="something_wrong">Qualcosa è andato storto</string>
+    <string name="copy_log">Copia</string>
+    <string name="open_github_issue">Apri Issue</string>
+    <string name="open_again">Riapri l\'app</string>
+    <string name="log_copied_toast">Errore copiato negli appunti</string>
+</resources>

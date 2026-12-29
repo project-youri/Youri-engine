@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">फ़ाइलें चुनने के लिए ऐप</string>
+    <string name="ye_pick_always">हमेशा</string>
+    <string name="ye_pick_once">सिर्फ़ एक बार</string>
+    <string name="ye_pick_reset_title">चुना हुआ ऐप भूल जाएँ?</string>
+    <string name="ye_pick_reset_msg">अगली बार + दबाने पर फिर पूछा जाएगा कि कौन-सा ऐप इस्तेमाल करना है।</string>
+    <string name="ye_pick_reset_done">हो गया। आपसे फिर पूछा जाएगा।</string>
+    <string name="ye_pick_no_default">कोई ऐप याद नहीं रखा गया है।</string>
+    <string name="ye_pkg_unpacking">खोल रहे हैं…</string>
+    <string name="ye_pkg_unpacked">खोला गया: %1$s</string>
+    <string name="ye_share">शेयर करें</string>
+    <string name="ye_share_title">इस रूप में शेयर करें</string>
+    <string name="ye_share_original">मूल वॉलपेपर</string>
+    <string name="ye_share_youki">Youri पैकेज (वॉलपेपर + उसकी सभी सेटिंग्स)</string>
+    <string name="ye_share_preparing">तैयार कर रहे हैं…</string>
+    <string name="ye_share_failed">शेयर करने के लिए फ़ाइल तैयार नहीं हो सकी।</string>
+    <string name="ye_web_save_image">इमेज / फ़ाइल सेव करें</string>
+    <string name="ye_web_save_link">लिंक सेव करें</string>
+    <string name="ye_web_open_link">लिंक खोलें</string>
+    <string name="ye_fx_title">इफ़ेक्ट, GIF और विजेट</string>
+    <string name="ye_fx_hint">वॉलपेपर के ऊपर रखे जाते हैं। मोशन, रंग समायोजन और अलाइनमेंट का इन पर असर नहीं पड़ता।</string>
+    <string name="ye_fx_off">इफ़ेक्ट बंद हैं। इस्तेमाल करने के लिए इन्हें चालू करें।</string>
+    <string name="ye_fx_blur">ब्लर</string>
+    <string name="ye_fx_vignette">विनेट</string>
+    <string name="ye_fx_photo">फ़ोटो / GIF</string>
+    <string name="ye_fx_widget">विजेट</string>
+    <string name="ye_fx_blur_hint">वॉलपेपर पर फ़्रॉस्टेड-ग्लास ब्लर</string>
+    <string name="ye_fx_vignette_hint">स्क्रीन के किनारों को गहरा करता है</string>
+    <string name="ye_fx_opacity">पारदर्शिता</string>
+    <string name="ye_fx_blur_strength">ब्लर की तीव्रता</string>
+    <string name="ye_fx_intensity">तीव्रता</string>
+    <string name="ye_fx_width">चौड़ाई</string>
+    <string name="ye_fx_height">ऊँचाई</string>
+    <string name="ye_fx_colour">रंग</string>
+    <string name="ye_fx_size">आकार</string>
+    <string name="ye_fx_pick_widget">विजेट चुनें</string>
+    <string name="ye_fx_search">खोजें</string>
+    <string name="ye_fx_no_widgets">इस फ़ोन में कोई विजेट नहीं मिला</string>
+    <string name="ye_fx_read_fail">वह फ़ाइल पढ़ी नहीं जा सकी</string>
+    <string name="ye_fx_delete">हटाएँ</string>
+    <string name="ye_fx_motion">डिवाइस मोशन</string>
+    <string name="ye_fx_motion_strength">मोशन की तीव्रता</string>
+    <string name="ye_fx_motion_sens">संवेदनशीलता (हिलाना / झुकाना)</string>
+    <string name="ye_fx_layout_portrait">पोर्ट्रेट लेआउट: स्थिति, आकार और पारदर्शिता सिर्फ़ पोर्ट्रेट के लिए सेव होती हैं।</string>
+    <string name="ye_fx_layout_landscape">लैंडस्केप लेआउट: स्थिति, आकार और पारदर्शिता सिर्फ़ लैंडस्केप के लिए सेव होती हैं।</string>
+</resources>

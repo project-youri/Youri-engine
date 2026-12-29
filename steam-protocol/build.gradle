@@ -1,0 +1,22 @@
+// From Apricityx/WorkshopAndroidDownloader (Apache-2.0), commit 002e0b1. Changes: Groovy build file, JDK 17,
+// protobuf sources are pre-generated (src/main/java) so no protoc has to run on the build machine.
+plugins {
+    id 'org.jetbrains.kotlin.jvm'
+    id 'org.jetbrains.kotlin.plugin.serialization'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+kotlin {
+    compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
+}
+
+dependencies {
+    api 'com.google.protobuf:protobuf-javalite:4.29.1'
+    implementation platform('com.squareup.okhttp3:okhttp-bom:5.3.2')
+    implementation 'com.squareup.okhttp3:okhttp'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3'
+}

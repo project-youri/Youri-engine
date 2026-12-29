@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">Выбрать файлы через</string>
+    <string name="ye_pick_always">Всегда</string>
+    <string name="ye_pick_once">Только сейчас</string>
+    <string name="ye_pick_reset_title">Забыть выбранное приложение?</string>
+    <string name="ye_pick_reset_msg">При следующем нажатии на + вас снова спросят, какое приложение использовать.</string>
+    <string name="ye_pick_reset_done">Готово. Вас спросят снова.</string>
+    <string name="ye_pick_no_default">Приложение не запомнено.</string>
+    <string name="ye_pkg_unpacking">Распаковка…</string>
+    <string name="ye_pkg_unpacked">Распаковано: %1$s</string>
+    <string name="ye_share">Поделиться</string>
+    <string name="ye_share_title">Поделиться как</string>
+    <string name="ye_share_original">Оригинальные обои</string>
+    <string name="ye_share_youki">Пакет Youri (обои + все их настройки)</string>
+    <string name="ye_share_preparing">Подготовка…</string>
+    <string name="ye_share_failed">Не удалось подготовить файл для отправки.</string>
+    <string name="ye_web_save_image">Сохранить изображение / файл</string>
+    <string name="ye_web_save_link">Сохранить ссылку</string>
+    <string name="ye_web_open_link">Открыть ссылку</string>
+    <string name="ye_fx_title">Эффекты, GIF и виджеты</string>
+    <string name="ye_fx_hint">Размещаются поверх обоев. Движение, настройка цвета и выравнивание на них не влияют.</string>
+    <string name="ye_fx_off">Эффекты выключены. Включите их, чтобы использовать.</string>
+    <string name="ye_fx_blur">Размытие</string>
+    <string name="ye_fx_vignette">Виньетка</string>
+    <string name="ye_fx_photo">Фото / GIF</string>
+    <string name="ye_fx_widget">Виджет</string>
+    <string name="ye_fx_blur_hint">Размытие обоев, как матовое стекло</string>
+    <string name="ye_fx_vignette_hint">Затемняет края экрана</string>
+    <string name="ye_fx_opacity">Прозрачность</string>
+    <string name="ye_fx_blur_strength">Сила размытия</string>
+    <string name="ye_fx_intensity">Интенсивность</string>
+    <string name="ye_fx_width">Ширина</string>
+    <string name="ye_fx_height">Высота</string>
+    <string name="ye_fx_colour">Цвет</string>
+    <string name="ye_fx_size">Размер</string>
+    <string name="ye_fx_pick_widget">Выберите виджет</string>
+    <string name="ye_fx_search">Поиск</string>
+    <string name="ye_fx_no_widgets">На этом телефоне виджеты не найдены</string>
+    <string name="ye_fx_read_fail">Не удалось прочитать файл</string>
+    <string name="ye_fx_delete">Удалить</string>
+    <string name="ye_fx_motion">Движение устройства</string>
+    <string name="ye_fx_motion_strength">Сила движения</string>
+    <string name="ye_fx_motion_sens">Чувствительность (встряхивание / наклон)</string>
+    <string name="ye_fx_layout_portrait">Портретная раскладка: положение, размер и прозрачность сохраняются только для портретной ориентации.</string>
+    <string name="ye_fx_layout_landscape">Альбомная раскладка: положение, размер и прозрачность сохраняются только для альбомной ориентации.</string>
+</resources>

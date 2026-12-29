@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="something_wrong">Quelque chose s\'est mal passé</string>
+    <string name="copy_log">Copier</string>
+    <string name="open_github_issue">Ouvrir l\'Issue</string>
+    <string name="open_again">Rouvrir l\'application</string>
+    <string name="log_copied_toast">Erreur copiée dans le presse-papiers</string>
+</resources>

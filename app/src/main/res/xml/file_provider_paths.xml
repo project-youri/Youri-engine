@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- ملفات Downloads/YoukiEngine/ -->
+    <external-path name="youki_downloads" path="." />
+    <!-- ملفات داخلية لو احتجنا -->
+    <!-- files shared from the gallery (Share → original / Youki package) -->
+    <cache-path name="share" path="share/" />
+    <external-files-path name="youki_ext_files" path="." />
+    <files-path name="youki_internal" path="." />
+</paths>

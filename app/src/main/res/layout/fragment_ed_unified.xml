@@ -1,0 +1,1179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    fragment_ed_unified.xml — the unified scrollable list (Wallpaper Engine style)
+
+    ┌────────────────────────────────────────────────────────────────────────┐
+    │  A full replacement of the tab system (Position / Color) with a single │
+    │  simple, fast vertical list, matching the reference Wallpaper Engine    │
+    │  design:                                                                │
+    │                                                                          │
+    │   - "Alignment" — a single text line showing the current value (e.g.   │
+    │     "Cover"), tapping it opens a choice list (Dialog) instead of 4      │
+    │     separate Chip buttons.                                             │
+    │   - "Background color" — a single color circle on the right instead    │
+    │     of 3 Chips, fixed to black (no white or blue — per an explicit     │
+    │     request).                                                          │
+    │   - Every slider (Brightness/Contrast/Saturation/FPS/Speed) is fully   │
+    │     free with no stepSize at all — stops at any point along the       │
+    │     track, no jumping in fixed increments.                             │
+    │   - The Free Mode section appears/disappears dynamically only when    │
+    │     Free mode is selected, in its natural place within the list       │
+    │     sequence (no separate tab for it).                                │
+    └────────────────────────────────────────────────────────────────────────┘
+-->
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ed_unified_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="32dp">
+
+        <!-- FIX: the "Portrait settings — separate from landscape" badge was
+             removed entirely (an explicit request: "remove the annoying
+             instructions"). The actual separation logic between the two
+             orientations' settings (currentOrientation) in
+             UnifiedEditorFragment.kt keeps working exactly as before — only
+             the message's visual display was removed, not the functionality. -->
+
+        <!-- ═══ General ═══ -->
+        <TextView
+            style="@style/SliderSectionHeader"
+            android:layout_marginBottom="2dp"
+            android:text="@string/lw_section_general" />
+
+        <!-- ── Alignment: a single line, opens a choice list on tap ── -->
+        <LinearLayout
+            android:id="@+id/u_row_alignment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="?attr/selectableItemBackground"
+            android:paddingVertical="14dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lw_alignment"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+            <TextView
+                android:id="@+id/u_alignment_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="Cover" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_arrow_right"
+                app:tint="?attr/colorOnSurfaceVariant" />
+
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant" />
+
+        <!-- ── Pro controls (Free mode only) — EXACT NUMBERS in pixels, no percentages:
+             type 1080 in Width and the video becomes 1080 px wide on screen.
+             Values are per orientation (portrait / landscape are separate). ── -->
+        <LinearLayout
+            android:id="@+id/u_pro_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="6dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_pro_title"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/u_switch_pro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/ye_pro_subtitle"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <LinearLayout
+                android:id="@+id/u_pro_fields"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_pro_width"
+                    app:suffixText="px">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_pro_width"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_pro_height"
+                    app:suffixText="px">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_pro_height"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_pro_x"
+                    app:suffixText="px">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_pro_x"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_pro_y"
+                    app:suffixText="px">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_pro_y"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_pro_rotation"
+                    app:suffixText="°">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_pro_rot"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="6dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_pro_flip_h"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/u_pro_flip_h"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="6dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_pro_flip_v"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/u_pro_flip_v"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="?attr/colorOutlineVariant"
+                android:layout_marginTop="8dp" android:layout_marginBottom="4dp" />
+        </LinearLayout>
+
+        <!-- ── Background color: a single line + a fixed color circle (black only) ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="14dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lw_bg_color"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+            <!-- A circle reflecting the actual current backgroundColor (via a
+                 programmatic tint on the same base shape), and tapping it opens
+                 a full ColorPickerDialog (free RGB/HSV + Hex entry) — see
+                 UnifiedEditorFragment.showBackgroundColorPicker() and
+                 EditorActivity (which implements the ColorPickerDialogListener
+                 required by the library itself). -->
+            <View
+                android:id="@+id/u_bg_color_swatch"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/swatch_color_black"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackgroundBorderless" />
+
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant"
+            android:layout_marginBottom="4dp" />
+
+        <!-- ── The "Enable Color Tuning" switch ──
+             Directly tied to WallpaperConfig.colorCorrectionEnabled, which the
+             Shader itself actually checks (uColorCorrectionEnabled in
+             Shaders.kt) — without it, the three sliders below move visually
+             but have no actual effect on the displayed video, since the
+             Shader ignores them completely when it's false. This feature was
+             missing from the unified list's UI (it wasn't carried over from
+             the old ColorFragment), even though its logic already existed
+             fully and actively in the rendering layer. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="10dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lw_cc_enable"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/u_switch_color_tuning"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- ── Brightness ── -->
+        <TextView
+            style="@style/SliderLabel"
+            android:text="@string/lw_brightness" />
+        <com.google.android.material.slider.Slider
+            android:id="@+id/u_slider_brightness"
+            style="@style/StdSlider"
+            android:valueFrom="0.0" android:valueTo="2.0" android:value="1.0" />
+
+        <!-- ── Contrast ── -->
+        <TextView
+            style="@style/SliderLabel"
+            android:text="@string/lw_contrast" />
+        <com.google.android.material.slider.Slider
+            android:id="@+id/u_slider_contrast"
+            style="@style/StdSlider"
+            android:valueFrom="0.0" android:valueTo="2.0" android:value="1.0" />
+
+        <!-- ── Saturation ── -->
+        <TextView
+            style="@style/SliderLabel"
+            android:text="@string/lw_saturation" />
+        <com.google.android.material.slider.Slider
+            android:id="@+id/u_slider_saturation"
+            style="@style/StdSlider"
+            android:valueFrom="0.0" android:valueTo="2.0" android:value="1.0" />
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant"
+            android:layout_marginTop="8dp" android:layout_marginBottom="4dp" />
+
+        <!-- FIX: the Free Mode hint ("Drag to move - Pinch to zoom - Twist
+             to rotate") was removed entirely (an explicit request: "the last
+             thing that says you're in free mode"). The actual Free mode
+             interaction (FreeGestureOverlay) keeps working with no changes —
+             only the warning text message was deleted. -->
+
+        <!-- ═══ Performance ═══ -->
+        <TextView
+            style="@style/SliderSectionHeader"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="2dp"
+            android:text="@string/lw_performance_section" />
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant"
+            android:layout_marginTop="12dp" android:layout_marginBottom="4dp"/>
+
+        <!-- ── Max FPS ── -->
+        <!-- Rebuilt correctly this time: this throttles the draw call itself
+             (see WallpaperGLEngine.maxFps's own doc comment) rather than
+             dropping incoming video frames like the old, removed FpsLimiter
+             did — that one is gone for good; this is a new implementation,
+             not its return. 0 = uncapped. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="12dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lw_max_fps"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+            <TextView
+                android:id="@+id/u_max_fps_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/lw_max_fps_uncapped"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorPrimary" />
+        </LinearLayout>
+        <com.google.android.material.slider.Slider
+            android:id="@+id/u_slider_max_fps"
+            style="@style/StdSlider"
+            android:valueFrom="0" android:valueTo="120" android:value="0"
+            android:stepSize="1" />
+
+        <!-- ── Playback Speed ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="12dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lw_playback_speed"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+            <TextView
+                android:id="@+id/u_speed_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1.0x"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorPrimary" />
+        </LinearLayout>
+        <!-- FIX: the same fix, stepSize="0.05" was removed — it used to only
+             allow stopping on exact multiples of 0.05 (1.00, 1.05, 1.10...).
+             Now it's fully free. -->
+        <com.google.android.material.slider.Slider
+            android:id="@+id/u_slider_speed"
+            style="@style/StdSlider"
+            android:valueFrom="0.25" android:valueTo="3.0" android:value="1.0" />
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant"
+            android:layout_marginTop="12dp" android:layout_marginBottom="4dp"/>
+
+        <!-- ── Audio pitch ── fully independent from speed, adjusted
+             manually by the user (1.0x = normal, lower = deeper, higher = sharper) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="12dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lw_audio_pitch"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+            <TextView
+                android:id="@+id/u_pitch_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1.0x"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorPrimary" />
+        </LinearLayout>
+        <com.google.android.material.slider.Slider
+            android:id="@+id/u_slider_pitch"
+            style="@style/StdSlider"
+            android:valueFrom="0.5" android:valueTo="2.0" android:value="1.0" />
+
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant"
+            android:layout_marginTop="12dp" android:layout_marginBottom="4dp"/>
+
+        <!-- ── Mute ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingTop="12dp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/lw_muted"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/u_switch_mute"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true" />
+        </LinearLayout>
+
+        <!-- ═══ React to motion + overlays (effects, GIFs, widgets): built in code (ExtrasPanel) ═══ -->
+        <LinearLayout
+            android:id="@+id/u_extras_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <!-- ═══ Extension: the wallpaper project's own settings (project.json properties) ═══ -->
+        <LinearLayout
+            android:id="@+id/u_ext_block"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="?attr/colorOutlineVariant"
+                android:layout_marginTop="8dp" android:layout_marginBottom="4dp" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="12dp"
+                android:text="@string/ye_ext_title"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="6dp"
+                android:text="@string/ye_ext_hint"
+                android:textAppearance="?attr/textAppearanceBodySmall" />
+            <LinearLayout
+                android:id="@+id/u_ext_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/u_ext_reset"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ye_ext_reset" />
+        </LinearLayout>
+
+        <!-- ═══ Audio visualizer (flat bars) ═══
+             Every SHAPE setting is an exact number in px (no percentages). Position + size of the whole
+             thing is moved by hand with two fingers (preview here, or on the home screen). -->
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="?attr/colorOutlineVariant"
+            android:layout_marginTop="8dp" android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:text="@string/ye_viz_title"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="6dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_enable"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/u_viz_enable"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+        <LinearLayout
+            android:id="@+id/u_viz_fields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/u_viz_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:singleSelection="true"
+                app:selectionRequired="true">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_layout_grid"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_layout_grid" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_layout_free"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_layout_free" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="6dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_merge"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/u_viz_merge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="6dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_reflect"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/u_viz_reflect"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="6dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_mirror"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/u_viz_mirror"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/u_viz_grid_block"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="?attr/textInputOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_margin="2dp"
+                        android:hint="@string/ye_viz_rotation">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/u_viz_rotation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:imeOptions="actionDone"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_viz_bars">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_viz_count"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_viz_bar_width"
+                    app:suffixText="px">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_viz_bar_width"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_viz_gap"
+                    app:suffixText="px">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_viz_gap"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_viz_max_h"
+                    app:suffixText="px">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_viz_max_h"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_viz_min_h"
+                    app:suffixText="px">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_viz_min_h"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    style="?attr/textInputOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="@string/ye_viz_edge"
+                    app:suffixText="px">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/u_viz_edge"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/u_viz_placement"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:singleSelection="true"
+                app:selectionRequired="true">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_place_top"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_top" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_place_bottom"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_bottom" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_place_both"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_both" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/u_viz_free_block"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/u_viz_free_info"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/ye_viz_free_hint"
+                    android:textAppearance="?attr/textAppearanceBodySmall" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="6dp">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/u_viz_add_bar"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:text="@string/ye_viz_add_bar" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/u_viz_del_bar"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:text="@string/ye_viz_del_bar" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/u_viz_clear_bars"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ye_viz_clear_bars" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/u_viz_sel_block"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/ye_viz_tool_title"
+                        android:textAppearance="?attr/textAppearanceTitleSmall" />
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/u_viz_tool"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        app:singleSelection="true"
+                        app:selectionRequired="true">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/u_viz_tool_move"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:insetLeft="0dp" android:insetRight="0dp"
+                        android:paddingHorizontal="4dp"
+                        android:text="@string/ye_viz_tool_move" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/u_viz_tool_length"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:insetLeft="0dp" android:insetRight="0dp"
+                        android:paddingHorizontal="4dp"
+                        android:text="@string/ye_viz_tool_length" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/u_viz_tool_height"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:insetLeft="0dp" android:insetRight="0dp"
+                        android:paddingHorizontal="4dp"
+                        android:text="@string/ye_viz_tool_height" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/u_viz_tool_rotate"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:insetLeft="0dp" android:insetRight="0dp"
+                        android:paddingHorizontal="4dp"
+                        android:text="@string/ye_viz_tool_rotate" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp">
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="?attr/textInputOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_margin="2dp"
+                        android:hint="@string/ye_viz_row_count">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/u_viz_row_count"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:imeOptions="actionDone"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="?attr/textInputOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_margin="2dp"
+                        android:hint="@string/ye_viz_row_length">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/u_viz_row_length"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:imeOptions="actionDone"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="?attr/textInputOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_margin="2dp"
+                        android:hint="@string/ye_viz_row_height">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/u_viz_row_height"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:imeOptions="actionDone"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="?attr/textInputOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_margin="2dp"
+                        android:hint="@string/ye_viz_row_gap">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/u_viz_row_gap"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:imeOptions="actionDone"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="?attr/textInputOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_margin="2dp"
+                        android:hint="@string/ye_viz_rotation">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/u_viz_row_rot"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:imeOptions="actionDone"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/u_viz_fill"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:singleSelection="true"
+                app:selectionRequired="true">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_fill_color"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_fill_color" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_fill_album"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_fill_album" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_fill_image"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_fill_image" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/u_viz_pick_image"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/ye_viz_pick_image"
+                android:visibility="gone" />
+
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/u_viz_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:singleSelection="true"
+                app:selectionRequired="true">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_mode_solid"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_solid" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/u_viz_mode_gradient"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_gradient" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_color_base"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+                <View
+                    android:id="@+id/u_viz_color_start"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/swatch_color_black"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingVertical="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/ye_viz_color_tip"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+                <View
+                    android:id="@+id/u_viz_color_end"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="@drawable/swatch_color_black"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SliderLabel"
+                android:text="@string/ye_viz_opacity" />
+            <com.google.android.material.slider.Slider
+                android:id="@+id/u_viz_opacity"
+                style="@style/StdSlider"
+                android:valueFrom="0.0" android:valueTo="1.0" android:value="1.0" />
+
+            <TextView
+                style="@style/SliderLabel"
+                android:text="@string/ye_viz_sensitivity" />
+            <com.google.android.material.slider.Slider
+                android:id="@+id/u_viz_sensitivity"
+                style="@style/StdSlider"
+                android:valueFrom="0.2" android:valueTo="4.0" android:value="1.0" />
+
+            <TextView
+                style="@style/SliderLabel"
+                android:text="@string/ye_viz_smoothing" />
+            <com.google.android.material.slider.Slider
+                android:id="@+id/u_viz_smoothing"
+                style="@style/StdSlider"
+                android:valueFrom="0.0" android:valueTo="0.95" android:value="0.6" />
+
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/u_viz_reset_pos"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ye_viz_reset_pos"
+                app:icon="@drawable/ic_restart" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/u_btn_reset"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/lw_reset"
+            app:icon="@drawable/ic_restart" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

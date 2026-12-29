@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">ファイルを選ぶアプリ</string>
+    <string name="ye_pick_always">常に</string>
+    <string name="ye_pick_once">今回のみ</string>
+    <string name="ye_pick_reset_title">選んだアプリを忘れますか？</string>
+    <string name="ye_pick_reset_msg">次に + をタップすると、どのアプリを使うか再度確認します。</string>
+    <string name="ye_pick_reset_done">完了しました。次回から再度確認します。</string>
+    <string name="ye_pick_no_default">記憶されているアプリはありません。</string>
+    <string name="ye_pkg_unpacking">展開中…</string>
+    <string name="ye_pkg_unpacked">展開しました: %1$s</string>
+    <string name="ye_share">共有</string>
+    <string name="ye_share_title">共有形式</string>
+    <string name="ye_share_original">元の壁紙</string>
+    <string name="ye_share_youki">Youriパッケージ（壁紙＋すべての設定）</string>
+    <string name="ye_share_preparing">準備中…</string>
+    <string name="ye_share_failed">共有するファイルを準備できませんでした。</string>
+    <string name="ye_web_save_image">画像 / ファイルを保存</string>
+    <string name="ye_web_save_link">リンクを保存</string>
+    <string name="ye_web_open_link">リンクを開く</string>
+    <string name="ye_fx_title">エフェクト、GIF、ウィジェット</string>
+    <string name="ye_fx_hint">壁紙の上に重ねて表示します。モーション、色調整、配置の影響は受けません。</string>
+    <string name="ye_fx_off">エフェクトはオフです。使うにはオンにしてください。</string>
+    <string name="ye_fx_blur">ぼかし</string>
+    <string name="ye_fx_vignette">ビネット</string>
+    <string name="ye_fx_photo">写真 / GIF</string>
+    <string name="ye_fx_widget">ウィジェット</string>
+    <string name="ye_fx_blur_hint">すりガラスのように壁紙をぼかします</string>
+    <string name="ye_fx_vignette_hint">画面の端を暗くします</string>
+    <string name="ye_fx_opacity">不透明度</string>
+    <string name="ye_fx_blur_strength">ぼかしの強さ</string>
+    <string name="ye_fx_intensity">強さ</string>
+    <string name="ye_fx_width">幅</string>
+    <string name="ye_fx_height">高さ</string>
+    <string name="ye_fx_colour">色</string>
+    <string name="ye_fx_size">サイズ</string>
+    <string name="ye_fx_pick_widget">ウィジェットを選択</string>
+    <string name="ye_fx_search">検索</string>
+    <string name="ye_fx_no_widgets">この端末にウィジェットが見つかりません</string>
+    <string name="ye_fx_read_fail">そのファイルを読み込めませんでした</string>
+    <string name="ye_fx_delete">削除</string>
+    <string name="ye_fx_motion">デバイスの動き</string>
+    <string name="ye_fx_motion_strength">動きの強さ</string>
+    <string name="ye_fx_motion_sens">感度（振る / 傾ける）</string>
+    <string name="ye_fx_layout_portrait">縦向きレイアウト: 位置・サイズ・不透明度は縦向きにのみ保存されます。</string>
+    <string name="ye_fx_layout_landscape">横向きレイアウト: 位置・サイズ・不透明度は横向きにのみ保存されます。</string>
+</resources>

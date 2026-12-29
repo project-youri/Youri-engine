@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Storage: All-files access (MANAGE_EXTERNAL_STORAGE) on Android 11+, plain storage permission on 8–10 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <!-- Android 8–10 have no "all files access": these two do the same job there (ignored on 11+) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+
+    <!-- Live wallpaper -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
+
+    <!-- Permissions screen: battery / audio visualizer -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Visualizer on the global audio session also asks for this (normal permission, no prompt) -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- Android 11+: lets the "+" button list the installed file apps (see SourcePicker) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".YoukiApp"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:requestLegacyExternalStorage="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <!-- Home: gallery of wallpapers + toolbar (Settings / Workshop / Permissions) -->
+        <activity
+            android:name=".livewallpaper.ui.gallery.GalleryActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:theme="@style/AppTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Open directly: .youki / .zip / .pkg / .mpkg from a file manager or a chat app -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+                <data android:mimeType="application/x-youki" />
+            </intent-filter>
+            <!-- …same, matched by file name (many apps send these as "application/octet-stream") -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.youki" />
+                <data android:pathPattern=".*\\..*\\.youki" />
+                <data android:pathPattern=".*\\..*\\..*\\.youki" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.youki" />
+                <data android:pathPattern=".*\\.mpkg" />
+                <data android:pathPattern=".*\\..*\\.mpkg" />
+                <data android:pathPattern=".*\\..*\\..*\\.mpkg" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.mpkg" />
+                <data android:pathPattern=".*\\.pkg" />
+                <data android:pathPattern=".*\\..*\\.pkg" />
+                <data android:pathPattern=".*\\..*\\..*\\.pkg" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.pkg" />
+            </intent-filter>
+            <!-- Share → Youki -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
+                <data android:mimeType="application/x-youki" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".livewallpaper.ui.editor.EditorActivity"
+            android:exported="false"
+            android:label="@string/lw_editor_title"
+            android:configChanges="orientation|screenSize|keyboardHidden|density|colorMode|fontScale"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+            android:name=".livewallpaper.ui.playlists.PlaylistsActivity"
+            android:exported="false"
+            android:label="@string/ye_nav_playlists"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+            android:name=".engine.NativePreviewActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+            android:name=".workshop.WorkshopActivity"
+            android:exported="false"
+            android:label="@string/ye_workshop"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+            android:name=".activities.WorkshopSourcesActivity"
+            android:exported="false"
+            android:label="@string/workshop_sources" />
+
+        <activity
+            android:name=".activities.UnifiedVideoPlayerActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.VideoPlayer"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:screenOrientation="unspecified" />
+
+        <activity
+            android:name=".settings.SettingsActivity"
+            android:exported="false"
+            android:label="@string/ye_settings"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+            android:name=".settings.AboutActivity"
+            android:exported="false"
+            android:label="@string/ye_about"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+            android:name=".easteregg.EasterEggActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+
+        <activity
+            android:name=".crash.CrashActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
+            android:name=".permissions.PermissionsActivity"
+            android:exported="false"
+            android:label="@string/ye_permissions"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <!-- The wallpaper runs in its own process so it survives the UI process being killed. -->
+        <service
+            android:name=".livewallpaper.service.YoukiGLWallpaperService"
+            android:label="@string/lw_service_label"
+            android:permission="android.permission.BIND_WALLPAPER"
+            android:process=":wallpaper"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/live_wallpaper_info" />
+        </service>
+
+        <!-- Makes the app appear under "Notification access" (song title + cover). -->
+        <service
+            android:name=".media.MediaNotificationListener"
+            android:label="@string/app_name"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_paths" />
+        </provider>
+
+    </application>
+</manifest>

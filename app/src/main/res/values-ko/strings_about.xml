@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="contributors">기여자</string>
+    <string name="license_chip_short">GPLv3</string>
+    <string name="discord_is_faster_notice">참고로: 베타 업데이트, 베타 소스 코드, 잡담, 버그 신고, 그리고 앱 아이콘에 대한 새벽 3시 철학 토론까지 — 모든 게 Discord 서버에서 더 빠르게 처리됩니다. GitHub Issues는 버그가 낮잠 자는 곳이죠.</string>
+    <string name="ok">확인</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="something_wrong">ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ</string>
+    <string name="copy_log">ਕਾਪੀ ਕਰੋ</string>
+    <string name="open_github_issue">Issue ਖੋਲ੍ਹੋ</string>
+    <string name="open_again">ਐਪ ਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ</string>
+    <string name="log_copied_toast">ਗਲਤੀ ਕਲਿੱਪਬੋਰਡ \'ਤੇ ਕਾਪੀ ਹੋ ਗਈ</string>
+</resources>

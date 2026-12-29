@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="contributors">Katkıda bulunanlar</string>
+    <string name="license_chip_short">GPLv3</string>
+    <string name="discord_is_faster_notice">Bu arada: beta güncellemeler, beta kaynak kodu, dedikodu, hata raporları ve uygulama simgeleri hakkında sabahın 3\'ünde yapılan felsefi tartışmalar — hepsi Discord sunucusunda daha hızlı ilerliyor. GitHub Issues, hataların şekerleme yaptığı yerdir.</string>
+    <string name="ok">Tamam</string>
+</resources>

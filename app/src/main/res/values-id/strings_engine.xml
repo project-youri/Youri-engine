@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">Pilih file dengan</string>
+    <string name="ye_pick_always">Selalu</string>
+    <string name="ye_pick_once">Hanya sekali</string>
+    <string name="ye_pick_reset_title">Lupakan aplikasi yang dipilih?</string>
+    <string name="ye_pick_reset_msg">Saat Anda mengetuk + lagi, Anda akan ditanya aplikasi mana yang digunakan.</string>
+    <string name="ye_pick_reset_done">Selesai. Anda akan ditanya lagi.</string>
+    <string name="ye_pick_no_default">Tidak ada aplikasi yang diingat.</string>
+    <string name="ye_pkg_unpacking">Mengekstrak…</string>
+    <string name="ye_pkg_unpacked">Diekstrak: %1$s</string>
+    <string name="ye_share">Bagikan</string>
+    <string name="ye_share_title">Bagikan sebagai</string>
+    <string name="ye_share_original">Wallpaper asli</string>
+    <string name="ye_share_youki">Paket Youri (wallpaper + semua pengaturannya)</string>
+    <string name="ye_share_preparing">Menyiapkan…</string>
+    <string name="ye_share_failed">Tidak dapat menyiapkan file untuk dibagikan.</string>
+    <string name="ye_web_save_image">Simpan gambar / file</string>
+    <string name="ye_web_save_link">Simpan tautan</string>
+    <string name="ye_web_open_link">Buka tautan</string>
+    <string name="ye_fx_title">Efek, GIF &amp; widget</string>
+    <string name="ye_fx_hint">Ditempatkan di atas wallpaper. Gerakan, penyetelan warna, dan perataan tidak memengaruhinya.</string>
+    <string name="ye_fx_off">Efek mati. Nyalakan untuk menggunakannya.</string>
+    <string name="ye_fx_blur">Blur</string>
+    <string name="ye_fx_vignette">Vinyet</string>
+    <string name="ye_fx_photo">Foto / GIF</string>
+    <string name="ye_fx_widget">Widget</string>
+    <string name="ye_fx_blur_hint">Blur kaca buram pada wallpaper</string>
+    <string name="ye_fx_vignette_hint">Menggelapkan tepi layar</string>
+    <string name="ye_fx_opacity">Opasitas</string>
+    <string name="ye_fx_blur_strength">Kekuatan blur</string>
+    <string name="ye_fx_intensity">Intensitas</string>
+    <string name="ye_fx_width">Lebar</string>
+    <string name="ye_fx_height">Tinggi</string>
+    <string name="ye_fx_colour">Warna</string>
+    <string name="ye_fx_size">Ukuran</string>
+    <string name="ye_fx_pick_widget">Pilih widget</string>
+    <string name="ye_fx_search">Cari</string>
+    <string name="ye_fx_no_widgets">Tidak ada widget di ponsel ini</string>
+    <string name="ye_fx_read_fail">Tidak dapat membaca file itu</string>
+    <string name="ye_fx_delete">Hapus</string>
+    <string name="ye_fx_motion">Gerakan perangkat</string>
+    <string name="ye_fx_motion_strength">Kekuatan gerakan</string>
+    <string name="ye_fx_motion_sens">Sensitivitas (goyang / miring)</string>
+    <string name="ye_fx_layout_portrait">Tata letak potret: posisi, ukuran, dan opasitas disimpan hanya untuk potret.</string>
+    <string name="ye_fx_layout_landscape">Tata letak lanskap: posisi, ukuran, dan opasitas disimpan hanya untuk lanskap.</string>
+</resources>

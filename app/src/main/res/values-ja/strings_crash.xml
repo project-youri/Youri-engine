@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="something_wrong">問題が発生しました</string>
+    <string name="copy_log">コピー</string>
+    <string name="open_github_issue">Issueを開く</string>
+    <string name="open_again">アプリを再起動</string>
+    <string name="log_copied_toast">エラーをクリップボードにコピーしました</string>
+</resources>

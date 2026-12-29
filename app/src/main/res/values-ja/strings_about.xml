@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="contributors">貢献者</string>
+    <string name="license_chip_short">GPLv3</string>
+    <string name="discord_is_faster_notice">ちなみに：ベータ更新、ベータソースコード、雑談、バグ報告、そして深夜3時のアプリアイコンをめぐる哲学的議論まで、すべてDiscordサーバーの方が速く進みます。GitHub Issuesはバグがお昼寝する場所です。</string>
+    <string name="ok">OK</string>
+</resources>

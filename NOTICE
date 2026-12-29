@@ -1,0 +1,10 @@
+Copyright (c) 2026 mrYouki and Project Youri contributors.
+Youri Engine is licensed under the GNU General Public License v3.0 (see LICENSE).
+
+Based on / uses:
+- YoukiDEX (GPL-3.0): this project is a fork. https://github.com/mrYouki/YoukiDex-Android-Desktop
+- libmpv for Android, dev.jdtech.mpv:libmpv (GPL-3.0 binaries): video playback.
+- WorkshopAndroidDownloader (Apache-2.0, by Apricityx): the `steam-protocol` and `workshop-core` modules are taken from it, with changes. https://github.com/Apricityx/WorkshopAndroidDownloader
+- AndroidX, Material Components, Coil, Kotlin standard library (Apache-2.0).
+
+"Wallpaper Engine" is a trademark of its owner. This project is not affiliated with it and ships none of its assets.

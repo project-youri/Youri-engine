@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">Elegir archivos con</string>
+    <string name="ye_pick_always">Siempre</string>
+    <string name="ye_pick_once">Solo una vez</string>
+    <string name="ye_pick_reset_title">¿Olvidar la app elegida?</string>
+    <string name="ye_pick_reset_msg">La próxima vez que toques + se te preguntará qué app usar.</string>
+    <string name="ye_pick_reset_done">Listo. Se te volverá a preguntar.</string>
+    <string name="ye_pick_no_default">No hay ninguna app guardada.</string>
+    <string name="ye_pkg_unpacking">Descomprimiendo…</string>
+    <string name="ye_pkg_unpacked">Descomprimido: %1$s</string>
+    <string name="ye_share">Compartir</string>
+    <string name="ye_share_title">Compartir como</string>
+    <string name="ye_share_original">El fondo original</string>
+    <string name="ye_share_youki">Paquete Youri (fondo + todos sus ajustes)</string>
+    <string name="ye_share_preparing">Preparando…</string>
+    <string name="ye_share_failed">No se pudo preparar el archivo para compartir.</string>
+    <string name="ye_web_save_image">Guardar imagen / archivo</string>
+    <string name="ye_web_save_link">Guardar enlace</string>
+    <string name="ye_web_open_link">Abrir enlace</string>
+    <string name="ye_fx_title">Efectos, GIF y widgets</string>
+    <string name="ye_fx_hint">Se colocan sobre el fondo. El movimiento, el ajuste de color y la alineación no les afectan.</string>
+    <string name="ye_fx_off">Los efectos están desactivados. Actívalos para usarlos.</string>
+    <string name="ye_fx_blur">Desenfoque</string>
+    <string name="ye_fx_vignette">Viñeta</string>
+    <string name="ye_fx_photo">Foto / GIF</string>
+    <string name="ye_fx_widget">Widget</string>
+    <string name="ye_fx_blur_hint">Desenfoque de cristal esmerilado del fondo</string>
+    <string name="ye_fx_vignette_hint">Oscurece los bordes de la pantalla</string>
+    <string name="ye_fx_opacity">Opacidad</string>
+    <string name="ye_fx_blur_strength">Intensidad del desenfoque</string>
+    <string name="ye_fx_intensity">Intensidad</string>
+    <string name="ye_fx_width">Ancho</string>
+    <string name="ye_fx_height">Alto</string>
+    <string name="ye_fx_colour">Color</string>
+    <string name="ye_fx_size">Tamaño</string>
+    <string name="ye_fx_pick_widget">Elige un widget</string>
+    <string name="ye_fx_search">Buscar</string>
+    <string name="ye_fx_no_widgets">No se encontraron widgets en este teléfono</string>
+    <string name="ye_fx_read_fail">No se pudo leer ese archivo</string>
+    <string name="ye_fx_delete">Eliminar</string>
+    <string name="ye_fx_motion">Movimiento del dispositivo</string>
+    <string name="ye_fx_motion_strength">Intensidad del movimiento</string>
+    <string name="ye_fx_motion_sens">Sensibilidad (agitar / inclinar)</string>
+    <string name="ye_fx_layout_portrait">Diseño vertical: la posición, el tamaño y la opacidad se guardan solo para vertical.</string>
+    <string name="ye_fx_layout_landscape">Diseño horizontal: la posición, el tamaño y la opacidad se guardan solo para horizontal.</string>
+</resources>

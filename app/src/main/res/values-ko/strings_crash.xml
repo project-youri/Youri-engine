@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="something_wrong">문제가 발생했습니다</string>
+    <string name="copy_log">복사</string>
+    <string name="open_github_issue">Issue 열기</string>
+    <string name="open_again">앱 다시 열기</string>
+    <string name="log_copied_toast">오류가 클립보드에 복사되었습니다</string>
+</resources>

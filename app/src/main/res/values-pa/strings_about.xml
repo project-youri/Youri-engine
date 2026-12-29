@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="contributors">ਯੋਗਦਾਨ ਪਾਉਣ ਵਾਲੇ</string>
+    <string name="license_chip_short">GPLv3</string>
+    <string name="discord_is_faster_notice">ਵੈਸੇ: ਬੀਟਾ ਅੱਪਡੇਟ, ਬੀਟਾ ਸੋਰਸ ਕੋਡ, ਗੱਪਾਂ, ਬੱਗ ਰਿਪੋਰਟਾਂ, ਅਤੇ ਐਪ ਆਈਕਾਨਾਂ ਬਾਰੇ ਰਾਤ 3 ਵਜੇ ਦੀਆਂ ਬਹਿਸਾਂ — ਸਭ ਕੁਝ Discord ਸਰਵਰ \'ਤੇ ਤੇਜ਼ੀ ਨਾਲ ਹੁੰਦਾ ਹੈ। GitHub Issues ਉਹ ਥਾਂ ਹੈ ਜਿੱਥੇ ਬੱਗ ਸੌਂ ਜਾਂਦੇ ਹਨ।</string>
+    <string name="ok">ਠੀਕ ਹੈ</string>
+</resources>

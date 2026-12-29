@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="something_wrong">發生錯誤</string>
+    <string name="copy_log">複製</string>
+    <string name="open_github_issue">開啟 Issue</string>
+    <string name="open_again">重新開啟應用程式</string>
+    <string name="log_copied_toast">錯誤訊息已複製到剪貼簿</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="something_wrong">Bir şeyler ters gitti</string>
+    <string name="copy_log">Kopyala</string>
+    <string name="open_github_issue">Issue Aç</string>
+    <string name="open_again">Uygulamayı tekrar aç</string>
+    <string name="log_copied_toast">Hata panoya kopyalandı</string>
+</resources>

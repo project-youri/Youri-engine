@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/ye_settings"
+        app:showAsAction="always" />
+    <item android:id="@+id/action_workshop"
+        android:icon="@drawable/ic_workshop"
+        android:title="@string/ye_workshop"
+        app:showAsAction="always" />
+    <item android:id="@+id/action_permissions"
+        android:icon="@drawable/ic_shield"
+        android:title="@string/ye_permissions"
+        app:showAsAction="always" />
+</menu>

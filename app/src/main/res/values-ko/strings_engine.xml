@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">파일을 선택할 앱</string>
+    <string name="ye_pick_always">항상</string>
+    <string name="ye_pick_once">한 번만</string>
+    <string name="ye_pick_reset_title">선택한 앱을 잊을까요?</string>
+    <string name="ye_pick_reset_msg">다음에 +를 누르면 어떤 앱을 사용할지 다시 묻습니다.</string>
+    <string name="ye_pick_reset_done">완료되었습니다. 다시 물어봅니다.</string>
+    <string name="ye_pick_no_default">저장된 앱이 없습니다.</string>
+    <string name="ye_pkg_unpacking">압축 푸는 중…</string>
+    <string name="ye_pkg_unpacked">압축 해제됨: %1$s</string>
+    <string name="ye_share">공유</string>
+    <string name="ye_share_title">공유 형식</string>
+    <string name="ye_share_original">원본 배경화면</string>
+    <string name="ye_share_youki">Youri 패키지(배경화면 + 모든 설정)</string>
+    <string name="ye_share_preparing">준비 중…</string>
+    <string name="ye_share_failed">공유할 파일을 준비하지 못했습니다.</string>
+    <string name="ye_web_save_image">이미지 / 파일 저장</string>
+    <string name="ye_web_save_link">링크 저장</string>
+    <string name="ye_web_open_link">링크 열기</string>
+    <string name="ye_fx_title">효과, GIF 및 위젯</string>
+    <string name="ye_fx_hint">배경화면 위에 배치됩니다. 모션, 색상 조정, 정렬은 영향을 주지 않습니다.</string>
+    <string name="ye_fx_off">효과가 꺼져 있습니다. 사용하려면 켜세요.</string>
+    <string name="ye_fx_blur">흐림</string>
+    <string name="ye_fx_vignette">비네트</string>
+    <string name="ye_fx_photo">사진 / GIF</string>
+    <string name="ye_fx_widget">위젯</string>
+    <string name="ye_fx_blur_hint">배경화면에 젖빛 유리 흐림 효과</string>
+    <string name="ye_fx_vignette_hint">화면 가장자리를 어둡게 합니다</string>
+    <string name="ye_fx_opacity">불투명도</string>
+    <string name="ye_fx_blur_strength">흐림 강도</string>
+    <string name="ye_fx_intensity">강도</string>
+    <string name="ye_fx_width">너비</string>
+    <string name="ye_fx_height">높이</string>
+    <string name="ye_fx_colour">색상</string>
+    <string name="ye_fx_size">크기</string>
+    <string name="ye_fx_pick_widget">위젯 선택</string>
+    <string name="ye_fx_search">검색</string>
+    <string name="ye_fx_no_widgets">이 휴대전화에서 위젯을 찾을 수 없습니다</string>
+    <string name="ye_fx_read_fail">파일을 읽을 수 없습니다</string>
+    <string name="ye_fx_delete">삭제</string>
+    <string name="ye_fx_motion">기기 움직임</string>
+    <string name="ye_fx_motion_strength">움직임 강도</string>
+    <string name="ye_fx_motion_sens">감도(흔들기 / 기울이기)</string>
+    <string name="ye_fx_layout_portrait">세로 레이아웃: 위치, 크기, 불투명도는 세로 모드에만 저장됩니다.</string>
+    <string name="ye_fx_layout_landscape">가로 레이아웃: 위치, 크기, 불투명도는 가로 모드에만 저장됩니다.</string>
+</resources>

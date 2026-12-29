@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="github">GitHub</string>
+    <string name="discord">Discord</string>
+    <string name="contributors">Colaboradores</string>
+    <string name="license_chip_short">GPLv3</string>
+    <string name="discord_is_faster_notice">Por cierto: las actualizaciones beta, el código fuente beta, el drama, los reportes de errores y los debates filosóficos de las 3 de la madrugada sobre iconos de apps, todo se mueve más rápido en el servidor de Discord — GitHub Issues es donde los bugs se van a dormir.</string>
+    <string name="ok">OK</string>
+</resources>

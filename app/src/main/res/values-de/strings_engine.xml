@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">Dateien auswählen mit</string>
+    <string name="ye_pick_always">Immer</string>
+    <string name="ye_pick_once">Nur einmal</string>
+    <string name="ye_pick_reset_title">Gewählte App vergessen?</string>
+    <string name="ye_pick_reset_msg">Beim nächsten Tippen auf + wirst du wieder gefragt, welche App benutzt werden soll.</string>
+    <string name="ye_pick_reset_done">Erledigt. Du wirst wieder gefragt.</string>
+    <string name="ye_pick_no_default">Keine App gespeichert.</string>
+    <string name="ye_pkg_unpacking">Wird entpackt…</string>
+    <string name="ye_pkg_unpacked">Entpackt: %1$s</string>
+    <string name="ye_share">Teilen</string>
+    <string name="ye_share_title">Teilen als</string>
+    <string name="ye_share_original">Das Original-Hintergrundbild</string>
+    <string name="ye_share_youki">Youri-Paket (Hintergrund + alle Einstellungen)</string>
+    <string name="ye_share_preparing">Wird vorbereitet…</string>
+    <string name="ye_share_failed">Die Datei konnte nicht zum Teilen vorbereitet werden.</string>
+    <string name="ye_web_save_image">Bild / Datei speichern</string>
+    <string name="ye_web_save_link">Link speichern</string>
+    <string name="ye_web_open_link">Link öffnen</string>
+    <string name="ye_fx_title">Effekte, GIFs &amp; Widgets</string>
+    <string name="ye_fx_hint">Werden über dem Hintergrund platziert. Bewegung, Farbanpassung und Ausrichtung wirken sich nicht darauf aus.</string>
+    <string name="ye_fx_off">Effekte sind aus. Schalte sie ein, um sie zu nutzen.</string>
+    <string name="ye_fx_blur">Unschärfe</string>
+    <string name="ye_fx_vignette">Vignette</string>
+    <string name="ye_fx_photo">Foto / GIF</string>
+    <string name="ye_fx_widget">Widget</string>
+    <string name="ye_fx_blur_hint">Milchglas-Unschärfe des Hintergrunds</string>
+    <string name="ye_fx_vignette_hint">Dunkelt die Bildschirmränder ab</string>
+    <string name="ye_fx_opacity">Deckkraft</string>
+    <string name="ye_fx_blur_strength">Unschärfe-Stärke</string>
+    <string name="ye_fx_intensity">Intensität</string>
+    <string name="ye_fx_width">Breite</string>
+    <string name="ye_fx_height">Höhe</string>
+    <string name="ye_fx_colour">Farbe</string>
+    <string name="ye_fx_size">Größe</string>
+    <string name="ye_fx_pick_widget">Widget auswählen</string>
+    <string name="ye_fx_search">Suchen</string>
+    <string name="ye_fx_no_widgets">Keine Widgets auf diesem Handy gefunden</string>
+    <string name="ye_fx_read_fail">Die Datei konnte nicht gelesen werden</string>
+    <string name="ye_fx_delete">Löschen</string>
+    <string name="ye_fx_motion">Gerätebewegung</string>
+    <string name="ye_fx_motion_strength">Bewegungsstärke</string>
+    <string name="ye_fx_motion_sens">Empfindlichkeit (Schütteln / Neigen)</string>
+    <string name="ye_fx_layout_portrait">Hochformat-Layout: Position, Größe und Deckkraft gelten nur für das Hochformat.</string>
+    <string name="ye_fx_layout_landscape">Querformat-Layout: Position, Größe und Deckkraft gelten nur für das Querformat.</string>
+</resources>

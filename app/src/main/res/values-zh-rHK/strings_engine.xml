@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Engine UI: file picker, share, Workshop save menu, effects panel -->
+    <string name="ye_pick_title">選擇檔案的應用程式</string>
+    <string name="ye_pick_always">一律</string>
+    <string name="ye_pick_once">僅此一次</string>
+    <string name="ye_pick_reset_title">忘記已選擇的應用程式？</string>
+    <string name="ye_pick_reset_msg">下次點按 + 時，會再次詢問要使用哪個應用程式。</string>
+    <string name="ye_pick_reset_done">完成。下次將再次詢問。</string>
+    <string name="ye_pick_no_default">沒有已記住的應用程式。</string>
+    <string name="ye_pkg_unpacking">正在解壓縮…</string>
+    <string name="ye_pkg_unpacked">已解壓縮：%1$s</string>
+    <string name="ye_share">分享</string>
+    <string name="ye_share_title">分享為</string>
+    <string name="ye_share_original">原始桌布</string>
+    <string name="ye_share_youki">Youri 套件（桌布 + 所有設定）</string>
+    <string name="ye_share_preparing">準備中…</string>
+    <string name="ye_share_failed">無法準備要分享的檔案。</string>
+    <string name="ye_web_save_image">儲存圖片 / 檔案</string>
+    <string name="ye_web_save_link">儲存連結</string>
+    <string name="ye_web_open_link">開啟連結</string>
+    <string name="ye_fx_title">特效、GIF 和小工具</string>
+    <string name="ye_fx_hint">放置在桌布上方。動態效果、色彩調整和對齊都不會影響它們。</string>
+    <string name="ye_fx_off">特效已關閉。開啟後即可使用。</string>
+    <string name="ye_fx_blur">模糊</string>
+    <string name="ye_fx_vignette">暈影</string>
+    <string name="ye_fx_photo">相片 / GIF</string>
+    <string name="ye_fx_widget">小工具</string>
+    <string name="ye_fx_blur_hint">桌布的毛玻璃模糊效果</string>
+    <string name="ye_fx_vignette_hint">讓螢幕邊緣變暗</string>
+    <string name="ye_fx_opacity">不透明度</string>
+    <string name="ye_fx_blur_strength">模糊強度</string>
+    <string name="ye_fx_intensity">強度</string>
+    <string name="ye_fx_width">寬度</string>
+    <string name="ye_fx_height">高度</string>
+    <string name="ye_fx_colour">顏色</string>
+    <string name="ye_fx_size">大小</string>
+    <string name="ye_fx_pick_widget">選擇小工具</string>
+    <string name="ye_fx_search">搜尋</string>
+    <string name="ye_fx_no_widgets">此手機上找不到小工具</string>
+    <string name="ye_fx_read_fail">無法讀取該檔案</string>
+    <string name="ye_fx_delete">刪除</string>
+    <string name="ye_fx_motion">裝置動作</string>
+    <string name="ye_fx_motion_strength">動作強度</string>
+    <string name="ye_fx_motion_sens">靈敏度（搖動 / 傾斜）</string>
+    <string name="ye_fx_layout_portrait">直向版面：位置、大小和不透明度僅針對直向儲存。</string>
+    <string name="ye_fx_layout_landscape">橫向版面：位置、大小和不透明度僅針對橫向儲存。</string>
+</resources>

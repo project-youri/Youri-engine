@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="something_wrong">Terjadi kesalahan</string>
+    <string name="copy_log">Salin</string>
+    <string name="open_github_issue">Buka Issue</string>
+    <string name="open_again">Buka aplikasi lagi</string>
+    <string name="log_copied_toast">Error disalin ke clipboard</string>
+</resources>

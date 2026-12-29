@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_library" android:icon="@drawable/ic_movie" android:title="@string/ye_nav_library" />
+    <item android:id="@+id/nav_playlists" android:icon="@drawable/ic_playlist" android:title="@string/ye_nav_playlists" />
+    <item android:id="@+id/nav_workshop" android:icon="@drawable/ic_workshop" android:title="@string/ye_nav_workshop" />
+    <item android:id="@+id/nav_settings" android:icon="@drawable/ic_info" android:title="@string/ye_nav_settings" />
+</menu>
