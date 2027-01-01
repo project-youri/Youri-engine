@@ -215,4 +215,7 @@
     <string name="ye_native_switch">New engine for scenes (beta)</string>
     <string name="ye_native_on">On: falls back to the built-in engine if a scene fails. Apply the wallpaper again.</string>
     <string name="ye_native_off">Off: scenes use the built-in engine</string>
+    <string name="ye_pl_earlier">Move earlier</string>
+    <string name="ye_pl_later">Move later</string>
+    <string name="ye_pl_remove_one">Remove from playlist</string>
 </resources>

@@ -175,8 +175,7 @@ class SettingsActivity : BaseActivity() {
 
     private fun videoText(): String {
         val (side, profile) = VideoQuality.load(this)
-        val last = VideoQuality.loadInfo(this)?.let { "\n" + getString(R.string.ye_video_last, it) } ?: ""
-        return sideLabel(side) + " • " + resources.getStringArray(R.array.ye_video_profiles)[profile] + last
+        return sideLabel(side) + " • " + resources.getStringArray(R.array.ye_video_profiles)[profile]
     }
 
     private fun choose(title: Int, items: Array<String>, checked: Int, picked: (Int) -> Unit) {

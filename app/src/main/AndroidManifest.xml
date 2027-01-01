@@ -118,6 +118,11 @@
             android:theme="@style/AppTheme.NoActionBar" />
 
         <activity
+            android:name=".livewallpaper.ui.playlists.PlaylistDetailActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
             android:name=".workshop.WorkshopActivity"
             android:exported="false"
             android:label="@string/ye_workshop"

@@ -209,4 +209,7 @@
     <string name="ye_native_switch">المحرك الجديد للسين (تجريبي)</string>
     <string name="ye_native_on">مفعّل: يرجع للمحرك المدمج لو فشل المشهد. طبّق الخلفية من جديد.</string>
     <string name="ye_native_off">متوقف: السين تستخدم المحرك المدمج</string>
+    <string name="ye_pl_earlier">تقديم</string>
+    <string name="ye_pl_later">تأخير</string>
+    <string name="ye_pl_remove_one">إزالة من القائمة</string>
 </resources>

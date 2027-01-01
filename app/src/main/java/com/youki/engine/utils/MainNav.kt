@@ -120,7 +120,7 @@ object MainNav {
         val basePad = bottom.paddingBottom
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            v.setPadding(b.left, b.top, b.right, 0)
+            v.setPadding(b.left, if (isFullscreen(a)) 0 else b.top, b.right, 0)
             bottom.setPadding(bottom.paddingLeft, bottom.paddingTop, bottom.paddingRight, basePad + b.bottom)
             WindowInsetsCompat.CONSUMED   // the bar must not apply the insets a second time
         }

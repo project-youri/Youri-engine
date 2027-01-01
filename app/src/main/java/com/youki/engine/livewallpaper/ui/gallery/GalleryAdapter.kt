@@ -48,7 +48,7 @@ class GalleryAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val video = getItem(position)
-        holder.name.text = video.displayName
+        holder.name.text = android.net.Uri.decode(video.displayName)
         holder.type.setText(typeLabel(video.uri))
 
         val wePreview = if (com.youki.engine.livewallpaper.we.WeSupport.isProject(video.uri))
