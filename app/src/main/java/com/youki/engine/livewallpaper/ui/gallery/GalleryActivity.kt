@@ -194,6 +194,7 @@ class GalleryActivity : BaseActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleIncoming(intent)
+        handleApplyRequest(intent)
     }
 
     /** A .youki / .zip / .pkg / .mpkg (or a plain video / image) opened or shared from another app. */
@@ -368,12 +369,6 @@ class GalleryActivity : BaseActivity() {
     private fun navViews() = listOf<com.google.android.material.navigation.NavigationBarView>(
         findViewById(R.id.yk_bottom_nav), findViewById(R.id.yk_rail)
     )
-
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        setIntent(intent)
-        handleApplyRequest(intent)
-    }
 
     /** "Play" in the Playlists tab sends the first wallpaper here to be applied. */
     private fun handleApplyRequest(i: Intent?) {
