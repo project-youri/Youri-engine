@@ -483,15 +483,17 @@ class GalleryActivity : BaseActivity() {
         popup.show()
     }
 
-    /** S / M / L: the same three tile sizes WE Manager's toolbar has. */
+    /** One button: each tap goes to the next tile size (S, M, L). */
     private fun bindSizeToggle() {
         val prefs = getSharedPreferences("library", MODE_PRIVATE)
-        val group = findViewById<com.google.android.material.button.MaterialButtonToggleGroup>(R.id.lw_size_group)
-        val ids = listOf(R.id.lw_size_s, R.id.lw_size_m, R.id.lw_size_l)
-        group.check(ids[prefs.getInt("cardSize", 1).coerceIn(0, 2)])
-        group.addOnButtonCheckedListener { _, id, checked ->
-            if (!checked) return@addOnButtonCheckedListener
-            prefs.edit().putInt("cardSize", ids.indexOf(id)).apply()
+        val chip = findViewById<com.google.android.material.chip.Chip>(R.id.lw_chip_size)
+        val labels = listOf("S", "M", "L")
+        var current = prefs.getInt("cardSize", 1).coerceIn(0, 2)
+        chip.text = labels[current]
+        chip.setOnClickListener {
+            current = (current + 1) % 3
+            prefs.edit().putInt("cardSize", current).apply()
+            chip.text = labels[current]
             gridLayoutManager.spanCount = calculateSpanCount()
         }
     }
