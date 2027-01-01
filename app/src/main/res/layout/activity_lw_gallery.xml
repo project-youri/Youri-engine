@@ -56,34 +56,12 @@
                 android:paddingEnd="12dp"
                 app:singleLine="true">
 
-                <com.google.android.material.button.MaterialButtonToggleGroup
-                    android:id="@+id/lw_size_group"
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/lw_chip_size"
+                    style="@style/Widget.Material3.Chip.Assist"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:selectionRequired="true"
-                    app:singleSelection="true">
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/lw_size_s"
-                        style="?attr/materialButtonOutlinedStyle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minWidth="0dp"
-                        android:text="S" />
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/lw_size_m"
-                        style="?attr/materialButtonOutlinedStyle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minWidth="0dp"
-                        android:text="M" />
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/lw_size_l"
-                        style="?attr/materialButtonOutlinedStyle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minWidth="0dp"
-                        android:text="L" />
-                </com.google.android.material.button.MaterialButtonToggleGroup>
+                    android:text="M" />
                 <com.google.android.material.chip.Chip
                     android:id="@+id/lw_chip_tune"
                     style="@style/Widget.Material3.Chip.Assist"

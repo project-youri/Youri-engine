@@ -65,7 +65,7 @@ class WeProject(
                         ))
                     }
                 }
-                // what this engine could not do for the scene (written by SceneContent) – shown at the end as a note
+                // what this engine could not do for the scene (kept with the project) – shown at the end as a note
                 try {
                     val rep = File(dir, WeCompat.FILE)
                     if (rep.isFile) {

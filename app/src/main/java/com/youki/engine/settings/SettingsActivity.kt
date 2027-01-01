@@ -65,43 +65,6 @@ class SettingsActivity : BaseActivity() {
             .show()
     }
 
-    private fun engineText(): String =
-        com.youki.engine.engine.EngineManager.installedTag(this)
-            ?.let { getString(R.string.ye_engine_installed, it) } ?: getString(R.string.ye_engine_none)
-
-    /** Download / update / remove the native engine. Scenes use the built-in engine until one is installed. */
-    private fun chooseEngine(summary: () -> TextView) {
-        val em = com.youki.engine.engine.EngineManager
-        if (em.isInstalled(this)) {
-            com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.ye_engine_title)
-                .setPositiveButton(R.string.ye_engine_download) { _, _ -> downloadEngine(summary) }
-                .setNegativeButton(R.string.ye_engine_remove) { _, _ -> em.uninstall(this); summary().text = engineText() }
-                .setNeutralButton(android.R.string.cancel, null)
-                .show()
-        } else downloadEngine(summary)
-    }
-
-    private fun downloadEngine(summary: () -> TextView) {
-        if (com.youki.engine.engine.EngineManager.PUBLIC_KEY_B64.isEmpty()) {
-            android.widget.Toast.makeText(this, R.string.ye_engine_no_key, android.widget.Toast.LENGTH_LONG).show(); return
-        }
-        val app = applicationContext
-        summary().setText(R.string.ye_engine_checking)
-        kotlin.concurrent.thread {
-            val msg = try {
-                val release = com.youki.engine.engine.EngineManager.latest()
-                if (release == null) getString(R.string.ye_engine_no_release)
-                else { com.youki.engine.engine.EngineManager.install(app, release); getString(R.string.ye_engine_done) }
-            } catch (t: Throwable) { getString(R.string.ye_engine_failed, t.message ?: t.javaClass.simpleName) }
-            runOnUiThread {
-                if (isDestroyed) return@runOnUiThread
-                summary().text = engineText()
-                android.widget.Toast.makeText(this, msg, android.widget.Toast.LENGTH_LONG).show()
-            }
-        }
-    }
-
     private fun steamText(): String =
         com.youki.engine.steam.SteamTokenStore.load(this)?.let { getString(R.string.ye_steam_signed_in, it.accountName) }
             ?: getString(R.string.ye_steam_signed_out)
@@ -175,8 +138,7 @@ class SettingsActivity : BaseActivity() {
 
     private fun videoText(): String {
         val (side, profile) = VideoQuality.load(this)
-        val last = VideoQuality.loadInfo(this)?.let { "\n" + getString(R.string.ye_video_last, it) } ?: ""
-        return sideLabel(side) + " • " + resources.getStringArray(R.array.ye_video_profiles)[profile] + last
+        return sideLabel(side) + " • " + resources.getStringArray(R.array.ye_video_profiles)[profile]
     }
 
     private fun choose(title: Int, items: Array<String>, checked: Int, picked: (Int) -> Unit) {
@@ -232,15 +194,6 @@ class SettingsActivity : BaseActivity() {
             recreate()
         }
         header(R.string.ye_settings_engine)
-        lateinit var engineSummary: TextView
-        engineSummary = row(R.drawable.ic_workshop, R.string.ye_engine_title, engineText()) { chooseEngine { engineSummary } }
-        if (com.youki.engine.engine.NativeEngine.load(this)) {
-            row(R.drawable.ic_workshop, R.string.ye_native_switch,
-                getString(if (com.youki.engine.engine.NativeSwitch.isEnabled(this)) R.string.ye_native_on else R.string.ye_native_off)) {
-                com.youki.engine.engine.NativeSwitch.setEnabled(this, !com.youki.engine.engine.NativeSwitch.isEnabled(this))
-                recreate()
-            }
-        }
         assetsSummary = row(R.drawable.ic_workshop, R.string.ye_assets_title, assetsText()) { chooseAssets() }
         lateinit var videoSummary: TextView
         videoSummary = row(R.drawable.ic_info, R.string.ye_video_title, videoText()) { chooseVideo { videoSummary } }

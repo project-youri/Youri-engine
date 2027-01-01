@@ -210,9 +210,12 @@
     <string name="ye_steam_download_go">Download</string>
     <string name="ye_steam_bad_link">That is not a Workshop item link</string>
     <string name="ye_steam_item_open">Workshop item</string>
-    <string name="ye_native_preview">Preview with the new engine (beta)</string>
+    <string name="ye_native_preview">Preview scene</string>
     <string name="ye_native_loading">Loading with the new engine…</string>
     <string name="ye_native_switch">New engine for scenes (beta)</string>
     <string name="ye_native_on">On: falls back to the built-in engine if a scene fails. Apply the wallpaper again.</string>
     <string name="ye_native_off">Off: scenes use the built-in engine</string>
+    <string name="ye_pl_earlier">Move earlier</string>
+    <string name="ye_pl_later">Move later</string>
+    <string name="ye_pl_remove_one">Remove from playlist</string>
 </resources>

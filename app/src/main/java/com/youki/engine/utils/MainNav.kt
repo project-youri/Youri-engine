@@ -111,16 +111,21 @@ object MainNav {
             isAppearanceLightStatusBars = !night
             isAppearanceLightNavigationBars = !night
         }
-        // BaseActivity pads the content by the bars as well; two owners made the gap above and below. This one is enough.
-        ViewCompat.setOnApplyWindowInsetsListener(a.findViewById<View>(android.R.id.content)) { v, insets ->
-            v.setPadding(0, 0, 0, 0); insets
+        // Only OUR root handles the bars. Anything above it (the content frame, AppCompat's own wrappers with
+        // fitsSystemWindows) padded as well, which made the big empty band on top.
+        var parent = root.parent
+        while (parent is View && parent !== a.window.decorView) {
+            parent.fitsSystemWindows = false
+            ViewCompat.setOnApplyWindowInsetsListener(parent) { v, insets -> v.setPadding(0, 0, 0, 0); insets }
+            parent = parent.parent
         }
         a.window.decorView.setTag(R.id.yk_shell_root, true)   // marks screens that follow the full-screen setting
         applyFullscreen(a)
         val basePad = bottom.paddingBottom
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            v.setPadding(b.left, b.top, b.right, 0)
+            // Full screen: the toolbars have their own spacing, no extra band for the camera hole.
+            v.setPadding(b.left, if (isFullscreen(a)) 0 else b.top, b.right, 0)
             bottom.setPadding(bottom.paddingLeft, bottom.paddingTop, bottom.paddingRight, basePad + b.bottom)
             WindowInsetsCompat.CONSUMED   // the bar must not apply the insets a second time
         }

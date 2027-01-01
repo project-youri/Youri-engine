@@ -3,7 +3,10 @@ package com.youki.engine.engine
 import android.content.Context
 import android.view.Surface
 
-/** The JNI surface of libyouriengine.so (youri-engine-core, android/youri-jni). */
+/**
+ * The JNI surface of libyouriengine.so (youri-engine-core, android/youri-jni): the app's scene engine.
+ * The build downloads the library from the engine's newest release and packs it into the APK.
+ */
 object NativeEngine {
     const val API_VERSION = 3
 
@@ -16,21 +19,10 @@ object NativeEngine {
     external fun destroy(handle: Long)
     external fun lastError(): String
 
-    private var ready: Boolean? = null
-
-    /**
-     * Loads the engine once: the copy bundled in the APK (added by the release workflow) or else the one
-     * installed from Settings. False when there is none or it speaks another API version.
-     */
-    @Synchronized
-    fun load(c: Context): Boolean {
-        ready?.let { return it }
-        val loaded = try {
-            System.loadLibrary("youriengine"); true
-        } catch (_: UnsatisfiedLinkError) {
-            EngineManager.isInstalled(c) && runCatching { System.load(EngineManager.libraryFile(c).absolutePath) }.isSuccess
-        }
-        if (!loaded) return false   // not cached: it can still be installed later
-        return runCatching { apiVersion() == API_VERSION }.getOrDefault(false).also { ready = it }
+    private val available: Boolean by lazy {
+        // A phone this APK has no library for (not arm64) shows scenes as their preview picture.
+        runCatching { System.loadLibrary("youriengine"); apiVersion() == API_VERSION }.getOrDefault(false)
     }
+
+    fun load(@Suppress("UNUSED_PARAMETER") c: Context): Boolean = available
 }

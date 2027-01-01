@@ -384,7 +384,7 @@ class GalleryActivity : BaseActivity() {
         val name = uri?.let { u -> viewModel.videos.value.firstOrNull { it.uri == u }?.displayName }
         if (name == null) { bar.visibility = View.GONE; return }
         bar.visibility = View.VISIBLE
-        findViewById<TextView>(R.id.lw_now_title).text = name
+        findViewById<TextView>(R.id.lw_now_title).text = Uri.decode(name)
         val running = com.youki.engine.livewallpaper.data.Playlist.isRunning(this)
         findViewById<View>(R.id.lw_now_next).visibility = if (running) View.VISIBLE else View.GONE
         findViewById<View>(R.id.lw_now_stop).visibility = if (running) View.VISIBLE else View.GONE
@@ -483,15 +483,16 @@ class GalleryActivity : BaseActivity() {
         popup.show()
     }
 
-    /** S / M / L: the same three tile sizes WE Manager's toolbar has. */
+    /** One button: each tap goes to the next tile size (S, M, L). */
     private fun bindSizeToggle() {
         val prefs = getSharedPreferences("library", MODE_PRIVATE)
-        val group = findViewById<com.google.android.material.button.MaterialButtonToggleGroup>(R.id.lw_size_group)
-        val ids = listOf(R.id.lw_size_s, R.id.lw_size_m, R.id.lw_size_l)
-        group.check(ids[prefs.getInt("cardSize", 1).coerceIn(0, 2)])
-        group.addOnButtonCheckedListener { _, id, checked ->
-            if (!checked) return@addOnButtonCheckedListener
-            prefs.edit().putInt("cardSize", ids.indexOf(id)).apply()
+        val chip = findViewById<com.google.android.material.chip.Chip>(R.id.lw_chip_size)
+        val labels = listOf("S", "M", "L")
+        chip.text = labels[prefs.getInt("cardSize", 1).coerceIn(0, 2)]
+        chip.setOnClickListener {
+            val next = (prefs.getInt("cardSize", 1) + 1) % 3
+            prefs.edit().putInt("cardSize", next).apply()
+            chip.text = labels[next]
             gridLayoutManager.spanCount = calculateSpanCount()
         }
     }
@@ -649,7 +650,7 @@ class GalleryActivity : BaseActivity() {
 
     /** Fills the details view (sheet or pane). [close] runs before an action; [refresh] redraws after a change. */
     private fun populateDetails(view: View, video: VideoFile, close: () -> Unit, refresh: () -> Unit) {
-        view.findViewById<TextView>(R.id.sheet_title).text = video.displayName
+        view.findViewById<TextView>(R.id.sheet_title).text = Uri.decode(video.displayName)
         view.findViewById<TextView>(R.id.sheet_type).setText(GalleryAdapter.typeLabel(video.uri))
         val preview = if (com.youki.engine.livewallpaper.we.WeSupport.isProject(video.uri))
             com.youki.engine.livewallpaper.we.WeStore.previewFile(video.uri)

@@ -87,9 +87,15 @@ class WeController(
         thread(name = "we-load") {
             val project = WeProject.read(dir)
             val c: WeContent? = if (project == null) null else when (project.type) {
-                "scene" -> SceneContent(project)
                 "web" -> WebContent(project)
                 else -> null
+            }
+            // Scenes are drawn by the native engine. Here (editor preview, or a scene it cannot load) their
+            // preview picture stands in.
+            if (project?.type == "scene") {
+                val still = project.preview?.let { File(dir, it) }?.takeIf { it.isFile }
+                main.post { if (my == token && still != null) startImage(still) }
+                return@thread
             }
             try { c?.prepareBackground() } catch (_: Throwable) { }
             main.post {
@@ -150,12 +156,10 @@ class WeController(
     }
 
     /** A web wallpaper wants the touches the launcher sends to the wallpaper. */
-    val wantsTouch: Boolean get() = content is WebContent || (content as? SceneContent)?.usesCursor == true
+    val wantsTouch: Boolean get() = content is WebContent
 
     fun handleTouch(e: android.view.MotionEvent): Boolean =
-        (content as? WebContent)?.handleTouch(e, renderer.screenWidth, renderer.screenHeight)
-            ?: (content as? SceneContent)?.handleTouch(e, renderer.screenWidth, renderer.screenHeight)
-            ?: false
+        (content as? WebContent)?.handleTouch(e, renderer.screenWidth, renderer.screenHeight) ?: false
 
     fun setVisible(v: Boolean) {
         visible = v

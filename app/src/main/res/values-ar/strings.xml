@@ -204,9 +204,12 @@
     <string name="ye_steam_download_go">تحميل</string>
     <string name="ye_steam_bad_link">هذا ليس رابط عنصر من الورشة</string>
     <string name="ye_steam_item_open">عنصر من الورشة</string>
-    <string name="ye_native_preview">معاينة بالمحرك الجديد (تجريبي)</string>
+    <string name="ye_native_preview">معاينة المشهد</string>
     <string name="ye_native_loading">جاري التحميل بالمحرك الجديد…</string>
     <string name="ye_native_switch">المحرك الجديد للسين (تجريبي)</string>
     <string name="ye_native_on">مفعّل: يرجع للمحرك المدمج لو فشل المشهد. طبّق الخلفية من جديد.</string>
     <string name="ye_native_off">متوقف: السين تستخدم المحرك المدمج</string>
+    <string name="ye_pl_earlier">تقديم</string>
+    <string name="ye_pl_later">تأخير</string>
+    <string name="ye_pl_remove_one">إزالة من القائمة</string>
 </resources>
