@@ -23,6 +23,11 @@
          dark counterpart of this exact style. -->
     <style name="AppTheme" parent="Theme.Material3.Light">
         <item name="colorPrimary">@color/md_theme_light_primary</item>
+        <item name="colorSurfaceContainerLowest">#FFFFFF</item>
+        <item name="colorSurfaceContainerLow">#F5F3F7</item>
+        <item name="colorSurfaceContainer">#EFEDF1</item>
+        <item name="colorSurfaceContainerHigh">#E9E7EC</item>
+        <item name="colorSurfaceContainerHighest">#E4E2E6</item>
 
         <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer</item>

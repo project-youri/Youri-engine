@@ -24,7 +24,7 @@ object WallpaperTheme {
     /** Call BEFORE super.onCreate() of every Activity, so the colors exist before any view is inflated. */
     fun apply(activity: Activity) {
         try {
-            // On by default (the original behaviour); can be turned off in Settings > Appearance.
+            // Off by default: a grey or odd wallpaper made grey or clashing screens. Can be turned on in Settings > Appearance.
             if (!fromWallpaper(activity)) return
             if (!DynamicColors.isDynamicColorAvailable()) return   // Android 12+ on a supported ROM
             val builder = DynamicColorsOptions.Builder()
@@ -36,7 +36,7 @@ object WallpaperTheme {
         }
     }
 
-    fun fromWallpaper(c: android.content.Context) = c.getSharedPreferences("appearance", 0).getBoolean("wallpaper_colors", true)
+    fun fromWallpaper(c: android.content.Context) = c.getSharedPreferences("appearance", 0).getBoolean("wallpaper_colors", false)
 
     fun setFromWallpaper(c: android.content.Context, on: Boolean) =
         c.getSharedPreferences("appearance", 0).edit().putBoolean("wallpaper_colors", on).apply()

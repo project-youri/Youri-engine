@@ -45,7 +45,11 @@ class GalleryActivity : BaseActivity() {
 
     /** Computes how many grid columns fit the current window width, with no upper cap. */
     private fun calculateSpanCount(): Int {
-        val widthDp = resources.configuration.screenWidthDp
+        val cfg = resources.configuration
+        // the side rail and (on tablets) the details pane take their share first
+        var widthDp = cfg.screenWidthDp
+        if (widthDp >= 600) widthDp -= 80
+        if (cfg.screenWidthDp >= 840 && cfg.screenHeightDp >= 500) widthDp -= 360
         // Card size (small / medium / large) is the user's choice, kept in the same prefs as favourites.
         val target = when (getSharedPreferences("library", MODE_PRIVATE).getInt("cardSize", 1)) {
             0 -> 130
@@ -183,6 +187,7 @@ class GalleryActivity : BaseActivity() {
         bindFilters()
         bindNavigation()
         bindNowBar()
+        offerEngine()
         viewModel.folderOf.onEach { showFolderChips() }.launchIn(lifecycleScope)
         observeState()
 
@@ -272,7 +277,7 @@ class GalleryActivity : BaseActivity() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         detailsSheet?.dismiss() // bottom and side sheets depend on the width
-        if (newConfig.screenWidthDp < 840) findViewById<View>(R.id.lw_detail_pane).visibility = View.GONE
+        if (newConfig.screenWidthDp < 840 || newConfig.screenHeightDp < 500) findViewById<View>(R.id.lw_detail_pane).visibility = View.GONE
         placeNavigation()
         // Window/screen width changed (rotation, or a freeform window being
         // resized) — recompute how many columns fit so the grid keeps
@@ -402,6 +407,20 @@ class GalleryActivity : BaseActivity() {
         }
         viewModel.assignedUris.onEach { updateNowBar() }.launchIn(lifecycleScope)
         viewModel.videos.onEach { updateNowBar() }.launchIn(lifecycleScope)
+    }
+
+    /** Scenes need the engine: offer it when it is missing, and its update when a newer one is out. */
+    private fun offerEngine() {
+        val root = findViewById<View>(R.id.yk_shell_root)
+        fun offer(message: String, button: Int) =
+            com.google.android.material.snackbar.Snackbar.make(root, message, 10_000)
+                .setAction(button) { com.youki.engine.engine.EngineUi.download(this) }
+                .show()
+        if (!com.youki.engine.engine.EngineManager.isInstalled(this))
+            offer(getString(R.string.ye_engine_needed), R.string.ye_engine_download)
+        else com.youki.engine.engine.EngineUi.checkForUpdate(this) { tag ->
+            offer(getString(R.string.ye_engine_update, tag), R.string.ye_engine_download)
+        }
     }
 
     private fun bindNavigation() =
@@ -625,7 +644,7 @@ class GalleryActivity : BaseActivity() {
         val view = layoutInflater.inflate(R.layout.sheet_wallpaper, null)
 
         // 840dp and wider: a permanent pane beside the grid, so you can click through wallpapers.
-        if (resources.configuration.screenWidthDp >= 840) {
+        if (resources.configuration.screenWidthDp >= 840 && resources.configuration.screenHeightDp >= 500) {
             val pane = findViewById<android.widget.FrameLayout>(R.id.lw_detail_pane)
             pane.removeAllViews(); pane.addView(view); pane.visibility = View.VISIBLE
             populateDetails(view, video, close = {}, refresh = { showDetails(video) })

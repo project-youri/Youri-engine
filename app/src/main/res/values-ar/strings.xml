@@ -162,14 +162,14 @@
     <string name="ye_fullscreen_on">مفعّل: أشرطة الحالة والتنقل مخفية (اضغط للإيقاف)</string>
     <string name="ye_fullscreen_off">متوقف: الأشرطة ظاهرة (اضغط للتفعيل)</string>
     <string name="ye_engine_title">نواة Wallpaper Engine</string>
-    <string name="ye_engine_none">غير مثبّتة: السين تستخدم المحرك المدمج. اضغط للتحميل.</string>
+    <string name="ye_engine_none">غير مثبّت: السين تظهر كصورة فقط. اضغط للتحميل.</string>
     <string name="ye_engine_installed">مثبّتة: %1$s</string>
     <string name="ye_engine_download">تحميل / تحديث</string>
     <string name="ye_engine_remove">إزالة</string>
     <string name="ye_engine_checking">جاري الفحص…</string>
     <string name="ye_engine_no_release">ما نُشر أي إصدار للمحرك بعد</string>
     <string name="ye_engine_no_key">التحميل متوقف: هذه النسخة بدون مفتاح توقيع لإصدارات المحرك</string>
-    <string name="ye_engine_done">تم تثبيت المحرك</string>
+    <string name="ye_engine_done">تم تثبيت المحرك. طبّق السين من جديد.</string>
     <string name="ye_engine_failed">تعذّر تثبيت المحرك: %1$s</string>
     <string name="ye_props">الخصائص</string>
     <string name="ye_props_audio">صوت الخلفية</string>
@@ -212,4 +212,7 @@
     <string name="ye_pl_earlier">تقديم</string>
     <string name="ye_pl_later">تأخير</string>
     <string name="ye_pl_remove_one">إزالة من القائمة</string>
+    <string name="ye_engine_needed">خلفيات السين تحتاج المحرك</string>
+    <string name="ye_engine_update">فيه إصدار أحدث للمحرك (%1$s). أعد تشغيل التطبيق بعد التحديث.</string>
+    <string name="ye_steam_401_hint">Steam رفض التنزيل. لازم يكون الحساب يملك Wallpaper Engine.</string>
 </resources>

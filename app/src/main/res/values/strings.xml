@@ -168,14 +168,14 @@
     <string name="ye_fullscreen_on">On: status and navigation bars are hidden (tap to turn off)</string>
     <string name="ye_fullscreen_off">Off: bars are visible (tap to turn on)</string>
     <string name="ye_engine_title">Wallpaper Engine core</string>
-    <string name="ye_engine_none">Not installed: scenes use the built-in engine. Tap to download.</string>
+    <string name="ye_engine_none">Not installed: scenes show only their picture. Tap to download.</string>
     <string name="ye_engine_installed">Installed: %1$s</string>
     <string name="ye_engine_download">Download / update</string>
     <string name="ye_engine_remove">Remove</string>
     <string name="ye_engine_checking">Checking…</string>
     <string name="ye_engine_no_release">No engine release has been published yet</string>
     <string name="ye_engine_no_key">Downloads are off: this build has no signing key for engine releases</string>
-    <string name="ye_engine_done">Engine installed</string>
+    <string name="ye_engine_done">Engine installed. Apply the scene again.</string>
     <string name="ye_engine_failed">Could not install the engine: %1$s</string>
     <string name="ye_props">Properties</string>
     <string name="ye_props_audio">Wallpaper audio</string>
@@ -218,4 +218,7 @@
     <string name="ye_pl_earlier">Move earlier</string>
     <string name="ye_pl_later">Move later</string>
     <string name="ye_pl_remove_one">Remove from playlist</string>
+    <string name="ye_engine_needed">Scene wallpapers need the engine</string>
+    <string name="ye_engine_update">A newer engine is available (%1$s). Restart the app after updating.</string>
+    <string name="ye_steam_401_hint">Steam refused the download. The account has to own Wallpaper Engine.</string>
 </resources>

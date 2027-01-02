@@ -98,7 +98,11 @@ object SteamManager {
                 check(result is WeImporter.Result.Ok) { app.getString(R.string.ye_steam_not_importable) }
                 toast(app.getString(R.string.ye_steam_done))
             } catch (t: Throwable) {
-                val hint = if (SteamTokenStore.load(app) == null) "\n" + app.getString(R.string.ye_steam_sign_in_hint) else ""
+                val hint = when {
+                    SteamTokenStore.load(app) == null -> "\n" + app.getString(R.string.ye_steam_sign_in_hint)
+                    t.message?.contains("401") == true -> "\n" + app.getString(R.string.ye_steam_401_hint)
+                    else -> ""
+                }
                 toast(app.getString(R.string.ye_steam_failed, (t.message ?: t.javaClass.simpleName).take(160)) + hint)
             } finally {
                 withContext(Dispatchers.IO) { out.deleteRecursively() }

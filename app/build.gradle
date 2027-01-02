@@ -8,6 +8,9 @@ android {
     compileSdk 36
 
     defaultConfig {
+        // Public half of the key that signs engine releases (safe to commit). Empty = engine downloads are refused.
+        def engineKey = rootProject.file('engine_public_key.txt')
+        buildConfigField "String", "ENGINE_PUBLIC_KEY", "\"${engineKey.exists() ? engineKey.text.trim() : ''}\""
         applicationId "com.youki.engine"
         minSdk 26
         targetSdk 35

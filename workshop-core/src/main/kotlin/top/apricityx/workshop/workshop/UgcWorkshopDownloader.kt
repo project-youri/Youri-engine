@@ -477,7 +477,8 @@ class UgcWorkshopDownloader(
             query = query,
             proxyServer = proxyServer,
             resolveAuthToken = { host ->
-                cdnAuthTokenCache[host] ?: contentClient.getCdnAuthToken(appId, depotId, host).token.also {
+                // always a new token here: the cached one is what was just refused
+                contentClient.getCdnAuthToken(appId, depotId, host).token.also {
                     cdnAuthTokenCache[host] = it
                 }
             },

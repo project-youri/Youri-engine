@@ -65,6 +65,17 @@ class SettingsActivity : BaseActivity() {
             .show()
     }
 
+    private fun engineMenu() {
+        val em = com.youki.engine.engine.EngineManager
+        if (!em.isInstalled(this)) { com.youki.engine.engine.EngineUi.download(this) { recreate() }; return }
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.ye_engine_title)
+            .setPositiveButton(R.string.ye_engine_download) { _, _ -> com.youki.engine.engine.EngineUi.download(this) { recreate() } }
+            .setNegativeButton(R.string.ye_engine_remove) { _, _ -> em.uninstall(this); recreate() }
+            .setNeutralButton(android.R.string.cancel, null)
+            .show()
+    }
+
     private fun steamText(): String =
         com.youki.engine.steam.SteamTokenStore.load(this)?.let { getString(R.string.ye_steam_signed_in, it.accountName) }
             ?: getString(R.string.ye_steam_signed_out)
@@ -194,6 +205,9 @@ class SettingsActivity : BaseActivity() {
             recreate()
         }
         header(R.string.ye_settings_engine)
+        row(R.drawable.ic_workshop, R.string.ye_engine_title,
+            com.youki.engine.engine.EngineManager.installedTag(this)?.let { getString(R.string.ye_engine_installed, it) }
+                ?: getString(R.string.ye_engine_none)) { engineMenu() }
         assetsSummary = row(R.drawable.ic_workshop, R.string.ye_assets_title, assetsText()) { chooseAssets() }
         lateinit var videoSummary: TextView
         videoSummary = row(R.drawable.ic_info, R.string.ye_video_title, videoText()) { chooseVideo { videoSummary } }
